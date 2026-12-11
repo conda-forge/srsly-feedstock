@@ -1,23 +1,16 @@
 schema_version: 1
 
 context:
-  version: "2.5.5"
+  version: "3.0.1"
 
 package:
   name: srsly
   version: ${{ version }}
 
 source:
-  url: https://github.com/explosion/srsly/archive/refs/tags/release-v${{ version }}.tar.gz
-  sha256: 4ae7a5ffcc41f61b095fa1cf33891f430b5b841be0aea947a9b9f2fd6728a5b1
+  url: https://files.pythonhosted.org/packages/source/s/srsly/srsly-${{ version }}.tar.gz
+  sha256: fd56c1876df09eebd0456175a72d7dd9a40f7fad545f777bcb2c40df8c4b0de9
   patches:
-    - patches/0002-Use-upstream-cloudpickle.patch
-    - patches/0003-Use-upstream-ujson.patch
-    - patches/0004-Update-JSON-tests-spaces-after-keys-by-default.patch
-    - patches/0005-Unvendor-ruamel.yaml.patch
-    - patches/0006-Unvendor-msgpack.patch
-    # https://github.com/conda-forge/srsly-feedstock/issues/62
-    # https://github.com/explosion/srsly/pull/122
     - patches/0007-Fix-backwards-compatibility-for-non-strict-map-keys.patch
 
 build:
@@ -25,22 +18,16 @@ build:
   noarch: python
 
 requirements:
-  build:
-    - if: build_platform != target_platform
-      then:
-        - python ${{ python_min }}.*
-        - cross-python_${{ target_platform }}
   host:
     - python ${{ python_min }}.*
     - pip
     - setuptools
   run:
     - python >=${{ python_min }}
-    - catalogue >=2.0.3,<2.1.0
-    - cloudpickle >=2.2.0
-    - msgpack-python >=1.1
-    - ruamel.yaml >=0.18.16
-    - ujson >=1.35
+    - cloudpickle  >=3.1.2,<4
+    - msgpack-python >=1.1,<2
+    - ruamel.yaml >=0.18.16,<1
+    - ujson >=5.11.0,<6
 
 tests:
   - python:
